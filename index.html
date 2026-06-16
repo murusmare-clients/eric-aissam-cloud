@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eric | Simple Website</title>
+  <meta name="description" content="A simple personal website for Eric." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: rgba(15, 23, 42, 0.78);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --line: rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.25), transparent 30%),
+        radial-gradient(circle at 82% 12%, rgba(167, 139, 250, 0.28), transparent 28%),
+        linear-gradient(135deg, #020617 0%, var(--bg) 55%, #111827 100%);
+      display: grid;
+      place-items: center;
+      padding: 28px;
+    }
+
+    main {
+      width: min(100%, 980px);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 100px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: clamp(36px, 8vw, 88px);
+      display: grid;
+      gap: 28px;
+    }
+
+    .badge {
+      width: fit-content;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(48px, 10vw, 108px);
+      line-height: 0.92;
+      letter-spacing: -0.08em;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    p {
+      margin: 0;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.65;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    a.button, .button.secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      color: #020617;
+      background: var(--text);
+      border: 1px solid transparent;
+    }
+
+    .button.secondary {
+      color: var(--text);
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+    }
+
+    .card {
+      padding: 26px;
+      border-right: 1px solid var(--line);
+      min-height: 150px;
+    }
+
+    .card:last-child { border-right: 0; }
+
+    .card strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 17px;
+    }
+
+    .card small {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    footer {
+      padding: 22px 26px;
+      border-top: 1px solid var(--line);
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 16px; }
+      main { border-radius: 24px; }
+      .grid { grid-template-columns: 1fr; }
+      .card { border-right: 0; border-bottom: 1px solid var(--line); }
+      .card:last-child { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="badge">eric.aissam.cloud</div>
+      <h1>Hey, I’m <span>Eric</span>.</h1>
+      <p>A clean, fast, simple website placeholder — live and ready to customize with Eric’s bio, work, links, photos, or contact details whenever needed.</p>
+      <div class="actions">
+        <a class="button" href="mailto:hello@aissam.cloud">Get in touch</a>
+        <span class="button secondary">Built by Murus Mare</span>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Highlights">
+      <div class="card">
+        <strong>Simple</strong>
+        <small>One focused page with no clutter, optimized for quick loading.</small>
+      </div>
+      <div class="card">
+        <strong>Professional</strong>
+        <small>Modern dark visual style with responsive layout for phone and desktop.</small>
+      </div>
+      <div class="card">
+        <strong>Ready</strong>
+        <small>Can be updated later with real copy, services, projects, or contact links.</small>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> Eric. All rights reserved.</footer>
+  </main>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
